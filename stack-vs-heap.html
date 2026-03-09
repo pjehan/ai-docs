@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stack vs Heap — Mémoire en C</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/stack-vs-heap.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="logo-mark">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path d="M3 9L7 5L11 9L15 5" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M3 13L7 9L11 13L15 9" stroke="#a78bfa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <a class="site-name" href="index.html"><span>AI</span>&nbsp;Docs</a>
+      <span class="header-badge">généré par IA</span>
+    </div>
+    <h1><span class="s">Stack</span> <span style="color:var(--text-mute); font-weight:400">vs</span> <span class="h">Heap</span></h1>
+    <p>// gestion de la mémoire en C</p>
+  </div>
+</header>
+
+<div class="page">
+
+  <!-- ── CARTE MÉMOIRE VIRTUELLE ── -->
+  <div class="section-title">Organisation de la mémoire virtuelle</div>
+
+  <div class="diagram-wrapper">
+    <div class="diagram-title">// espace d'adressage virtuel d'un processus (adresses hautes → basses)</div>
+    <div class="vm-layout">
+
+      <div class="vm-seg">
+        <div class="vm-addr">0xFFFF…</div>
+        <div class="vm-block seg-kernel">
+          <span class="vm-icon">🔒</span>
+          <div>
+            <div class="vm-label">KERNEL</div>
+            <div class="vm-desc">espace noyau (inaccessible)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vm-seg">
+        <div class="vm-addr">↓ SP</div>
+        <div class="vm-block seg-stack">
+          <span class="vm-icon">📦</span>
+          <div>
+            <div class="vm-label">STACK</div>
+            <div class="vm-desc">variables locales · paramètres · adresses de retour</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vm-seg">
+        <div class="vm-addr"></div>
+        <div class="vm-block seg-stack-arrow" style="justify-content:center; display:flex; align-items:center;">
+          ↓ &nbsp;&nbsp; <span style="font-size:0.7rem;font-family:var(--font-mono);color:var(--text-mute)">croît vers le bas</span>
+        </div>
+      </div>
+
+      <div class="vm-seg">
+        <div class="vm-addr"></div>
+        <div class="vm-block seg-gap" style="justify-content:center; display:flex; align-items:center;">
+          ···  espace libre  ···
+        </div>
+      </div>
+
+      <div class="vm-seg">
+        <div class="vm-addr"></div>
+        <div class="vm-block seg-heap-arrow" style="justify-content:center; display:flex; align-items:center;">
+          ↑ &nbsp;&nbsp; <span style="font-size:0.7rem;font-family:var(--font-mono);color:var(--text-mute)">croît vers le haut</span>
+        </div>
+      </div>
+
+      <div class="vm-seg">
+        <div class="vm-addr">↑ brk</div>
+        <div class="vm-block seg-heap">
+          <span class="vm-icon">🧩</span>
+          <div>
+            <div class="vm-label">HEAP</div>
+            <div class="vm-desc">malloc · calloc · realloc · free</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vm-seg">
+        <div class="vm-addr"></div>
+        <div class="vm-block seg-bss">
+          <span class="vm-icon">⬜</span>
+          <div>
+            <div class="vm-label">BSS</div>
+            <div class="vm-desc">variables globales non initialisées</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vm-seg">
+        <div class="vm-addr"></div>
+        <div class="vm-block seg-data">
+          <span class="vm-icon">📋</span>
+          <div>
+            <div class="vm-label">DATA</div>
+            <div class="vm-desc">variables globales / statiques initialisées</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vm-seg">
+        <div class="vm-addr">0x0000…</div>
+        <div class="vm-block seg-text">
+          <span class="vm-icon">📜</span>
+          <div>
+            <div class="vm-label">TEXT (code)</div>
+            <div class="vm-desc">instructions machine (read-only)</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── SCHÉMA STACK vs HEAP CÔTE À CÔTE ── -->
+  <div class="section-title">Stack & Heap en temps réel</div>
+
+  <div class="memory-map">
+    <!-- STACK -->
+    <div class="mem-panel stack-panel">
+      <div class="panel-label">// STACK — automatique, LIFO</div>
+      <div class="mem-blocks">
+        <div class="mem-block inactive"><span>… (kernel)</span><span class="addr">0xFFFF0000</span></div>
+        <div class="arrow-down">↓</div>
+        <div class="mem-block active"><span>main() → ret addr</span><span class="addr">0x7fff8010</span></div>
+        <div class="mem-block active"><span>int x = 42</span><span class="addr">0x7fff8008</span></div>
+        <div class="mem-block active"><span>char buf[8]</span><span class="addr">0x7fff8000</span></div>
+        <div class="mem-block active" style="opacity:0.5"><span>foo() → ret addr</span><span class="addr">0x7fffe000</span></div>
+        <div class="mem-block active" style="opacity:0.5"><span>int n = 5</span><span class="addr">0x7fffdff8</span></div>
+        <div class="arrow-down">↓ stack pointer (SP)</div>
+        <div class="mem-block inactive"><span>… (libre)</span><span class="addr">—</span></div>
+      </div>
+    </div>
+
+    <!-- HEAP -->
+    <div class="mem-panel heap-panel">
+      <div class="panel-label">// HEAP — manuel, dynamique</div>
+      <div class="mem-blocks">
+        <div class="mem-block inactive"><span>… (libre)</span><span class="addr">—</span></div>
+        <div class="arrow-up">↑ brk (program break)</div>
+        <div class="mem-block active"><span>malloc(20) — tab[5]</span><span class="addr">0x00a02030</span></div>
+        <div class="mem-block freed"><span>free'd — trou</span><span class="addr">0x00a02010</span></div>
+        <div class="mem-block active"><span>malloc(8) — *ptr</span><span class="addr">0x00a02000</span></div>
+        <div class="arrow-up">↑</div>
+        <div class="mem-block inactive"><span>… (BSS / DATA)</span><span class="addr">0x00601000</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── EXEMPLES DE CODE ── -->
+  <div class="section-title">Exemples de code en C</div>
+
+  <div class="code-section">
+    <div class="tabs">
+      <div class="tab active-stack" onclick="showTab('stack')">📦 Stack</div>
+      <div class="tab" onclick="showTab('heap')" id="tab-heap">🧩 Heap</div>
+      <div class="tab" onclick="showTab('both')" id="tab-both">⚡ Combiné</div>
+    </div>
+
+    <!-- STACK -->
+    <div class="code-box stack-box show" id="box-stack">
+<pre><span class="cmt">// ── Variables sur la STACK ────────────────────────────────</span>
+<span class="kw">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+
+<span class="ty">void</span> <span class="fn">afficher_somme</span>(<span class="ty">int</span> <span class="var">a</span>, <span class="ty">int</span> <span class="var">b</span>) {
+    <span class="ty">int</span> <span class="var">resultat</span> <span class="op">=</span> <span class="var">a</span> <span class="op">+</span> <span class="var">b</span>;   <span class="ann-stack">// ← alloué sur la stack</span>
+    <span class="fn">printf</span>(<span class="str">"%d\n"</span>, <span class="var">resultat</span>);
+    <span class="cmt">// resultat est détruit ici automatiquement ✓</span>
+}
+
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="ty">int</span>  <span class="var">x</span>    <span class="op">=</span> <span class="num">42</span>;         <span class="ann-stack">// ← int (4 octets) sur la stack</span>
+    <span class="ty">char</span> <span class="var">buf</span>[<span class="num">8</span>];             <span class="ann-stack">// ← tableau de 8 octets sur la stack</span>
+    <span class="ty">double</span> <span class="var">pi</span> <span class="op">=</span> <span class="num">3.14159</span>;    <span class="ann-stack">// ← double (8 octets) sur la stack</span>
+
+    <span class="fn">afficher_somme</span>(<span class="var">x</span>, <span class="num">10</span>); <span class="cmt">// crée un nouveau frame de stack</span>
+
+    <span class="cmt">// À la fin de main(), tout est libéré automatiquement</span>
+    <span class="kw">return</span> <span class="num">0</span>;
+}
+
+<span class="cmt">/*
+  FRAME DE STACK lors de afficher_somme(42, 10) :
+  ┌─────────────────────────────┐  ← adresse haute
+  │  adresse de retour (main)   │
+  ├─────────────────────────────┤
+  │  a = 42         (param)     │
+  ├─────────────────────────────┤
+  │  b = 10         (param)     │
+  ├─────────────────────────────┤
+  │  resultat = 52  (local)     │
+  └─────────────────────────────┘  ← SP (stack pointer)
+*/</span>
+</pre>
+    </div>
+
+    <!-- HEAP -->
+    <div class="code-box heap-box" id="box-heap">
+<pre><span class="cmt">// ── Variables sur la HEAP ─────────────────────────────────</span>
+<span class="kw">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+<span class="kw">#include</span> <span class="str">&lt;stdlib.h&gt;</span>
+<span class="kw">#include</span> <span class="str">&lt;string.h&gt;</span>
+
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="cmt">// malloc : alloue N octets, non initialisés</span>
+    <span class="ty">int</span> <span class="op">*</span><span class="var">tab</span> <span class="op">=</span> <span class="fn">malloc</span>(<span class="num">5</span> <span class="op">*</span> <span class="kw">sizeof</span>(<span class="ty">int</span>));   <span class="ann-heap">// ← 20 octets sur la heap</span>
+    <span class="kw">if</span> (<span class="var">tab</span> <span class="op">==</span> <span class="num">NULL</span>) {
+        <span class="fn">perror</span>(<span class="str">"malloc"</span>);                <span class="ann-warn">// toujours vérifier !</span>
+        <span class="kw">return</span> <span class="num">1</span>;
+    }
+
+    <span class="cmt">// calloc : alloue ET initialise à zéro</span>
+    <span class="ty">int</span> <span class="op">*</span><span class="var">zeros</span> <span class="op">=</span> <span class="fn">calloc</span>(<span class="num">5</span>, <span class="kw">sizeof</span>(<span class="ty">int</span>));  <span class="ann-heap">// ← 20 octets à 0</span>
+
+    <span class="cmt">// remplissage</span>
+    <span class="kw">for</span> (<span class="ty">int</span> <span class="var">i</span> <span class="op">=</span> <span class="num">0</span>; <span class="var">i</span> <span class="op">&lt;</span> <span class="num">5</span>; <span class="var">i</span><span class="op">++</span>)
+        <span class="var">tab</span>[<span class="var">i</span>] <span class="op">=</span> <span class="var">i</span> <span class="op">*</span> <span class="num">10</span>;
+
+    <span class="cmt">// realloc : redimensionne</span>
+    <span class="var">tab</span> <span class="op">=</span> <span class="fn">realloc</span>(<span class="var">tab</span>, <span class="num">10</span> <span class="op">*</span> <span class="kw">sizeof</span>(<span class="ty">int</span>)); <span class="ann-heap">// ← agrandit à 40 octets</span>
+
+    <span class="cmt">// libération OBLIGATOIRE</span>
+    <span class="fn">free</span>(<span class="var">tab</span>);                            <span class="ann-heap">// ← rend la mémoire à l'OS</span>
+    <span class="fn">free</span>(<span class="var">zeros</span>);
+    <span class="var">tab</span>   <span class="op">=</span> <span class="num">NULL</span>;                         <span class="ann-warn">// bonne pratique !</span>
+    <span class="var">zeros</span> <span class="op">=</span> <span class="num">NULL</span>;
+
+    <span class="kw">return</span> <span class="num">0</span>;
+}
+</pre>
+    </div>
+
+    <!-- COMBINED -->
+    <div class="code-box" id="box-both" style="border-color: var(--text-mute)">
+<pre><span class="cmt">// ── Stack + Heap combinés : liste chaînée ─────────────────</span>
+<span class="kw">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+<span class="kw">#include</span> <span class="str">&lt;stdlib.h&gt;</span>
+
+<span class="kw">typedef</span> <span class="kw">struct</span> <span class="ty">Node</span> {
+    <span class="ty">int</span>         <span class="var">valeur</span>;   <span class="cmt">// donnée</span>
+    <span class="kw">struct</span> <span class="ty">Node</span> <span class="op">*</span><span class="var">suivant</span>; <span class="cmt">// pointeur vers le nœud suivant</span>
+} <span class="ty">Node</span>;
+
+<span class="ty">Node</span><span class="op">*</span> <span class="fn">creer_noeud</span>(<span class="ty">int</span> <span class="var">val</span>) {
+    <span class="ann-stack">// val  : paramètre sur la STACK</span>
+    <span class="ann-heap">// Node : alloué sur la HEAP  (survit après return)</span>
+    <span class="ty">Node</span> <span class="op">*</span><span class="var">n</span> <span class="op">=</span> <span class="fn">malloc</span>(<span class="kw">sizeof</span>(<span class="ty">Node</span>));
+    <span class="kw">if</span> (<span class="op">!</span><span class="var">n</span>) { <span class="fn">perror</span>(<span class="str">"malloc"</span>); <span class="fn">exit</span>(<span class="num">1</span>); }
+    <span class="var">n</span><span class="op">-&gt;</span><span class="var">valeur</span>  <span class="op">=</span> <span class="var">val</span>;
+    <span class="var">n</span><span class="op">-&gt;</span><span class="var">suivant</span> <span class="op">=</span> <span class="num">NULL</span>;
+    <span class="kw">return</span> <span class="var">n</span>;
+}
+
+<span class="ty">void</span> <span class="fn">liberer_liste</span>(<span class="ty">Node</span> <span class="op">*</span><span class="var">tete</span>) {
+    <span class="kw">while</span> (<span class="var">tete</span>) {
+        <span class="ty">Node</span> <span class="op">*</span><span class="var">tmp</span> <span class="op">=</span> <span class="var">tete</span><span class="op">-&gt;</span><span class="var">suivant</span>;  <span class="ann-stack">// tmp : stack</span>
+        <span class="fn">free</span>(<span class="var">tete</span>);                  <span class="ann-heap">// libère heap</span>
+        <span class="var">tete</span> <span class="op">=</span> <span class="var">tmp</span>;
+    }
+}
+
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="ann-stack">// tete : pointeur sur la STACK</span>
+    <span class="ann-heap">// Node : objets sur la HEAP</span>
+    <span class="ty">Node</span> <span class="op">*</span><span class="var">tete</span> <span class="op">=</span> <span class="fn">creer_noeud</span>(<span class="num">10</span>);
+    <span class="var">tete</span><span class="op">-&gt;</span><span class="var">suivant</span> <span class="op">=</span> <span class="fn">creer_noeud</span>(<span class="num">20</span>);
+    <span class="var">tete</span><span class="op">-&gt;</span><span class="var">suivant</span><span class="op">-&gt;</span><span class="var">suivant</span> <span class="op">=</span> <span class="fn">creer_noeud</span>(<span class="num">30</span>);
+
+    <span class="fn">liberer_liste</span>(<span class="var">tete</span>);   <span class="ann-heap">// libération manuelle obligatoire</span>
+    <span class="kw">return</span> <span class="num">0</span>;
+}
+
+<span class="cmt">/*
+  MÉMOIRE au pic :
+
+  STACK              HEAP
+  ┌────────┐         ┌───────────┐   ┌───────────┐   ┌───────────┐
+  │ tete ──┼────────▶│ val=10    │──▶│ val=20    │──▶│ val=30    │
+  └────────┘         │ next ─────┘   │ next ─────┘   │ next=NULL │
+                     └───────────┘   └───────────┘   └───────────┘
+*/</span>
+</pre>
+    </div>
+  </div>
+
+  <!-- ── ERREURS CLASSIQUES ── -->
+  <div class="section-title">Pièges classiques</div>
+
+  <div class="pitfalls">
+
+    <div class="pitfall">
+      <div class="pitfall-title">💣 Retourner un pointeur vers une variable locale (dangling pointer)</div>
+<pre><span class="kw">int</span><span class="op">*</span> <span class="fn">mauvais</span>() {
+    <span class="ty">int</span> <span class="var">x</span> <span class="op">=</span> <span class="num">42</span>;           <span class="ann-err">// x est sur la STACK</span>
+    <span class="kw">return</span> <span class="op">&amp;</span><span class="var">x</span>;             <span class="ann-err">// ← DANGER : x sera détruit au return !</span>
+}
+<span class="cmt">// L'appelant obtient un pointeur vers de la mémoire libérée → UB</span>
+
+<span class="kw">int</span><span class="op">*</span> <span class="fn">correct</span>() {
+    <span class="ty">int</span> <span class="op">*</span><span class="var">x</span> <span class="op">=</span> <span class="fn">malloc</span>(<span class="kw">sizeof</span>(<span class="ty">int</span>));
+    <span class="op">*</span><span class="var">x</span> <span class="op">=</span> <span class="num">42</span>;               <span class="ann-heap">// x est sur la HEAP : survit après return ✓</span>
+    <span class="kw">return</span> <span class="var">x</span>;              <span class="cmt">// l'appelant devra appeler free()</span>
+}</pre>
+    </div>
+
+    <div class="pitfall">
+      <div class="pitfall-title">💀 Memory leak — oubli de free()</div>
+<pre><span class="ty">void</span> <span class="fn">fuite</span>() {
+    <span class="ty">int</span> <span class="op">*</span><span class="var">p</span> <span class="op">=</span> <span class="fn">malloc</span>(<span class="num">100</span> <span class="op">*</span> <span class="kw">sizeof</span>(<span class="ty">int</span>));
+    <span class="cmt">// ... traitement ...</span>
+    <span class="kw">return</span>;                <span class="ann-err">// ← p n'est pas libéré ! 400 octets perdus</span>
+}
+<span class="cmt">// Détection : valgrind --leak-check=full ./mon_prog</span></pre>
+    </div>
+
+    <div class="pitfall warn">
+      <div class="pitfall-title">⚠️ Stack overflow — trop de récursion ou tableau trop grand</div>
+<pre><span class="ty">void</span> <span class="fn">infini</span>() { <span class="fn">infini</span>(); }   <span class="ann-err">// ← stack overflow garanti</span>
+
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="ty">char</span> <span class="var">monstre</span>[<span class="num">100000000</span>];   <span class="ann-err">// ← 100 Mo sur la stack → SIGSEGV</span>
+    <span class="cmt">// Solution : mettre les gros tableaux sur la heap avec malloc</span>
+}</pre>
+    </div>
+
+    <div class="pitfall warn">
+      <div class="pitfall-title">⚠️ Double free</div>
+<pre><span class="ty">int</span> <span class="op">*</span><span class="var">p</span> <span class="op">=</span> <span class="fn">malloc</span>(<span class="kw">sizeof</span>(<span class="ty">int</span>));
+<span class="fn">free</span>(<span class="var">p</span>);
+<span class="fn">free</span>(<span class="var">p</span>);   <span class="ann-err">// ← comportement indéfini, souvent crash</span>
+<span class="cmt">// Règle : toujours faire p = NULL après free(p)</span></pre>
+    </div>
+
+  </div>
+
+  <!-- ── TABLEAU COMPARATIF ── -->
+  <div class="section-title">Tableau comparatif</div>
+
+  <table class="cmp-table">
+    <thead>
+      <tr>
+        <th>Critère</th>
+        <th class="th-stack">📦 Stack</th>
+        <th class="th-heap">🧩 Heap</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="row-key">Allocation</td>
+        <td class="row-stack">automatique (compilateur)</td>
+        <td class="row-heap">manuelle (malloc / free)</td>
+      </tr>
+      <tr>
+        <td class="row-key">Durée de vie</td>
+        <td class="row-stack">portée du bloc { }</td>
+        <td class="row-heap">jusqu'à free() explicite</td>
+      </tr>
+      <tr>
+        <td class="row-key">Taille</td>
+        <td class="row-stack">limitée (~1–8 Mo typique)</td>
+        <td class="row-heap">limitée par la RAM / swap</td>
+      </tr>
+      <tr>
+        <td class="row-key">Vitesse</td>
+        <td class="row-stack">très rapide (déplacement SP)</td>
+        <td class="row-heap">plus lente (allocateur)</td>
+      </tr>
+      <tr>
+        <td class="row-key">Taille connue</td>
+        <td class="row-stack">doit être connue à la compilation</td>
+        <td class="row-heap">peut être dynamique (runtime)</td>
+      </tr>
+      <tr>
+        <td class="row-key">Fragmentation</td>
+        <td class="row-stack">aucune</td>
+        <td class="row-heap">possible (trous après free)</td>
+      </tr>
+      <tr>
+        <td class="row-key">Thread-safe</td>
+        <td class="row-stack">oui (chaque thread a sa stack)</td>
+        <td class="row-heap">non par défaut (partage)</td>
+      </tr>
+      <tr>
+        <td class="row-key">Risques</td>
+        <td class="row-stack">stack overflow, dangling ptr</td>
+        <td class="row-heap">leak, double-free, use-after-free</td>
+      </tr>
+      <tr>
+        <td class="row-key">Usage typique</td>
+        <td class="row-stack">variables locales, paramètres</td>
+        <td class="row-heap">structures de taille variable, longue durée de vie</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<footer>
+  <a href="index.html">← Retour à l'index</a> &nbsp;·&nbsp; AI Docs — Documentation assistée par IA
+</footer>
+
+<script>
+function showTab(name) {
+  ['stack','heap','both'].forEach(t => {
+    document.getElementById('box-' + t).classList.remove('show');
+  });
+
+  const tabs = document.querySelectorAll('.tab');
+  tabs.forEach(t => { t.className = 'tab'; });
+
+  document.getElementById('box-' + name).classList.add('show');
+
+  const labels = { stack: 0, heap: 1, both: 2 };
+  const cls    = { stack: 'active-stack', heap: 'active-heap', both: 'active-stack' };
+  tabs[labels[name]].classList.add(cls[name]);
+}
+</script>
+</body>
+</html>

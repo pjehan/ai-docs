@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Docs</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-top">
+      <div class="logo-mark">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path d="M3 9L7 5L11 9L15 5" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M3 13L7 9L11 13L15 9" stroke="#a78bfa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <a class="site-name" href="index.html"><span>AI</span>&nbsp;Docs</a>
+      <span class="header-badge">généré par IA</span>
+    </div>
+
+    <h1>Documentation<br><em>assistée par IA</em></h1>
+    <p class="header-desc">Guides, comparatifs et références techniques générés et vérifiés avec l'aide de l'intelligence artificielle.</p>
+  </header>
+
+  <div class="divider"></div>
+
+  <!-- FILTERS -->
+  <div class="filters-label">Filtrer par technologie</div>
+  <div class="filters" id="filters">
+    <button class="filter-btn active" data-filter="all">
+      <span class="dot"></span> Tout afficher
+    </button>
+    <button class="filter-btn" data-filter="css">
+      <span class="dot" style="background:var(--css)"></span> CSS / SASS
+    </button>
+    <button class="filter-btn" data-filter="js">
+      <span class="dot" style="background:var(--js)"></span> JavaScript / TS
+    </button>
+    <button class="filter-btn" data-filter="php">
+      <span class="dot" style="background:var(--php)"></span> PHP / Symfony
+    </button>
+    <button class="filter-btn" data-filter="c">
+      <span class="dot" style="background:var(--c)"></span> C
+    </button>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stats-count" id="stats-count"><span id="visible-count">1</span> document</div>
+  </div>
+
+  <!-- DOCS GRID -->
+  <div class="docs-grid" id="docs-grid">
+
+    <!-- ── CSS / SASS ── -->
+    <a class="doc-card" href="css-sass-evolution.html" data-tech="css"
+       style="animation-delay: 0.05s">
+      <div class="card-top">
+        <div class="card-tech-badge"><span class="bdot"></span> CSS / SASS</div>
+        <span class="card-arrow">↗</span>
+      </div>
+      <div class="card-title">CSS vs SASS — Évolution &amp; Compatibilité</div>
+      <div class="card-desc">Historique des fonctionnalités SASS devenues natives en CSS, avec données de compatibilité navigateurs issues de caniuse.com.</div>
+      <div class="card-footer">
+        <span class="card-tag">nesting</span>
+        <span class="card-tag">variables</span>
+        <span class="card-tag">caniuse</span>
+        <span class="card-date">mars 2026</span>
+      </div>
+    </a>
+
+    <a class="doc-card" href="stack-vs-heap.html" data-tech="c"
+       style="animation-delay: 0.10s">
+      <div class="card-top">
+        <div class="card-tech-badge"><span class="bdot"></span> C</div>
+        <span class="card-arrow">↗</span>
+      </div>
+      <div class="card-title">Stack vs Heap — Mémoire en C</div>
+      <div class="card-desc">Organisation de la mémoire virtuelle, schémas stack/heap annotés, exemples de code et pièges classiques (dangling pointer, memory leak, double free).</div>
+      <div class="card-footer">
+        <span class="card-tag">malloc</span>
+        <span class="card-tag">stack</span>
+        <span class="card-tag">pointeurs</span>
+        <span class="card-date">mars 2026</span>
+      </div>
+    </a>
+
+    <!-- EXEMPLES À REMPLIR — commentés par défaut -->
+    <!--
+    <a class="doc-card" href="#" data-tech="php" style="animation-delay: 0.10s">
+      <div class="card-top">
+        <div class="card-tech-badge"><span class="bdot"></span> PHP / Symfony</div>
+        <span class="card-arrow">↗</span>
+      </div>
+      <div class="card-title">Titre de la documentation</div>
+      <div class="card-desc">Description courte du contenu de ce guide ou référence.</div>
+      <div class="card-footer">
+        <span class="card-tag">tag1</span>
+        <span class="card-date">mars 2026</span>
+      </div>
+    </a>
+
+    <a class="doc-card" href="#" data-tech="js" style="animation-delay: 0.15s">
+      <div class="card-top">
+        <div class="card-tech-badge"><span class="bdot"></span> JavaScript / TS</div>
+        <span class="card-arrow">↗</span>
+      </div>
+      <div class="card-title">Titre de la documentation</div>
+      <div class="card-desc">Description courte du contenu de ce guide ou référence.</div>
+      <div class="card-footer">
+        <span class="card-tag">tag1</span>
+        <span class="card-date">mars 2026</span>
+      </div>
+    </a>
+
+    <a class="doc-card" href="#" data-tech="c" style="animation-delay: 0.20s">
+      <div class="card-top">
+        <div class="card-tech-badge"><span class="bdot"></span> C</div>
+        <span class="card-arrow">↗</span>
+      </div>
+      <div class="card-title">Titre de la documentation</div>
+      <div class="card-desc">Description courte du contenu de ce guide ou référence.</div>
+      <div class="card-footer">
+        <span class="card-tag">tag1</span>
+        <span class="card-date">mars 2026</span>
+      </div>
+    </a>
+    -->
+
+    <div class="empty-state" id="empty-state">
+      <div class="empty-icon">∅</div>
+      Aucune documentation dans cette catégorie pour l'instant.
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand"><span>AI Docs</span> — Documentation assistée par IA</div>
+    <div class="footer-note">Mis à jour : mars 2026</div>
+  </footer>
+
+</div>
+
+<script>
+  const filters   = document.querySelectorAll('.filter-btn');
+  const cards     = document.querySelectorAll('.doc-card');
+  const countEl   = document.getElementById('visible-count');
+  const emptyEl   = document.getElementById('empty-state');
+  const statsEl   = document.getElementById('stats-count');
+
+  function updateCount() {
+    const visible = [...cards].filter(c => !c.classList.contains('hidden')).length;
+    countEl.textContent = visible;
+    statsEl.innerHTML   = `<span id="visible-count">${visible}</span> document${visible > 1 ? 's' : ''}`;
+    emptyEl.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  filters.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+
+      // update active button
+      filters.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      // filter cards with staggered animation
+      cards.forEach((card, i) => {
+        const match = filter === 'all' || card.dataset.tech === filter;
+        if (match) {
+          card.classList.remove('hidden');
+          card.style.animationDelay = `${i * 0.05}s`;
+          card.style.animation = 'none';
+          requestAnimationFrame(() => {
+            card.style.animation = '';
+            card.style.animationDelay = `${i * 0.05}s`;
+          });
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      updateCount();
+    });
+  });
+
+  // init count
+  updateCount();
+</script>
+</body>
+</html>

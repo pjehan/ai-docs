@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS vs SASS — Évolution & Compatibilité</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/css-sass-evolution.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="logo-mark">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path d="M3 9L7 5L11 9L15 5" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M3 13L7 9L11 13L15 9" stroke="#a78bfa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <a class="site-name" href="index.html"><span>AI</span>&nbsp;Docs</a>
+      <span class="header-badge">généré par IA</span>
+    </div>
+    <div class="pill-row">
+      <span class="pill pill-sass">● SASS / SCSS</span>
+      <span class="pill pill-css">● CSS Natif</span>
+    </div>
+    <h1>CSS vs SASS<br>Évolution &amp; Compatibilité</h1>
+    <p class="subtitle">Historique des fonctionnalités SASS devenues natives en CSS — avec données de compatibilité navigateurs issues de caniuse.com</p>
+    <nav class="nav-pills">
+      <a class="nav-pill" href="#historique">Chronologie</a>
+      <a class="nav-pill" href="#comparaison">Comparaison</a>
+      <a class="nav-pill" href="#obsolescence">Récapitulatif</a>
+      <a class="nav-pill" href="#compat">Compatibilité</a>
+      <a class="nav-pill" href="#conclusion">Conclusion</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ═══════════════════════════════════════════════ SECTION 1 -->
+  <section id="historique">
+    <h2><span class="section-num">01 —</span> Chronologie</h2>
+    <div class="section-line"></div>
+
+    <div class="timeline">
+
+      <div class="tl-item sass">
+        <div class="tl-year">2006 — SASS</div>
+        <div class="tl-title">Naissance de SASS (syntaxe indentée)</div>
+        <div class="tl-desc">Hampton Catlin crée SASS pour Ruby on Rails. Syntaxe sans accolades ni points-virgules. Première réponse aux limites du CSS : variables, nesting, mixins.</div>
+        <div class="tl-features">
+          <span class="tag">Variables $</span>
+          <span class="tag">Nesting</span>
+          <span class="tag">Mixins</span>
+          <span class="tag">Héritage @extend</span>
+        </div>
+      </div>
+
+      <div class="tl-item sass">
+        <div class="tl-year">2010 — SCSS</div>
+        <div class="tl-title">Introduction de la syntaxe SCSS</div>
+        <div class="tl-desc">SASS 3.0 introduit SCSS (Sassy CSS) : syntaxe compatible avec le CSS standard (accolades + points-virgules). Adoption massive. Ajout des fonctions de couleurs, boucles <code>@for</code> / <code>@each</code> / <code>@while</code>, et conditions <code>@if</code>.</div>
+        <div class="tl-features">
+          <span class="tag">@for @each @while</span>
+          <span class="tag">@if @else</span>
+          <span class="tag">fonctions couleur</span>
+          <span class="tag">@import</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">2012 — CSS</div>
+        <div class="tl-title">CSS Variables — premier brouillon W3C</div>
+        <div class="tl-desc">Le W3C publie le premier Working Draft du module CSS Custom Properties. La réponse officielle aux variables SASS commence à prendre forme, mais il faudra 5 ans pour une adoption navigateurs complète.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">2015 — CSS</div>
+        <div class="tl-title">CSS Grid Level 1 — Candidate Recommendation</div>
+        <div class="tl-desc">Le CSS commence à prendre en charge des mises en page avancées sans avoir besoin de grids SASS. Les préfixes vendeurs restent nécessaires.</div>
+      </div>
+
+      <div class="tl-item sass">
+        <div class="tl-year">2016 — SASS</div>
+        <div class="tl-title">SASS avec Dart — LibSass / Node-Sass</div>
+        <div class="tl-desc">Dart Sass devient l'implémentation de référence. Ajout des modules (<code>@use</code>, <code>@forward</code>), des fonctions intégrées améliorées. Dépréciation progressive de <code>@import</code>.</div>
+        <div class="tl-features">
+          <span class="tag">@use / @forward</span>
+          <span class="tag">namespaces</span>
+          <span class="tag">sass:math</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">2017 — CSS</div>
+        <div class="tl-title">CSS Custom Properties — support universel</div>
+        <div class="tl-desc">Firefox 31 (2014) avait ouvert la voie ; Edge 16, Safari 10, Chrome 49 finalisent le support. Les variables CSS natives atteignent une couverture utilisateurs suffisante pour la production. Première grande fonctionnalité SASS à devenir redondante.</div>
+        <div class="tl-features">
+          <span class="tag">var(--ma-variable)</span>
+          <span class="tag">héritage dynamique</span>
+          <span class="tag">manipulation JS</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">2020 — CSS</div>
+        <div class="tl-title">CSS min(), max(), clamp() — support universel</div>
+        <div class="tl-desc">Firefox 75 finalise le support. Ces fonctions mathématiques remplacent les calculs complexes qui nécessitaient SASS. <code>clamp()</code> révolutionne la typographie fluide sans media queries.</div>
+        <div class="tl-features">
+          <span class="tag">min() max()</span>
+          <span class="tag">clamp()</span>
+          <span class="tag">calc() étendu</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">2022 — CSS</div>
+        <div class="tl-title">CSS Cascade Layers (@layer)</div>
+        <div class="tl-desc">Chrome 99, Firefox 97, Safari 15.4 supportent <code>@layer</code>. L'organisation de la cascade — anciennement gérée par l'architecture SASS (ITCSS, BEM…) — devient possible nativement. Nouveau paradigme de gestion de la spécificité.</div>
+        <div class="tl-features">
+          <span class="tag">@layer</span>
+          <span class="tag">cascade explicite</span>
+          <span class="tag">override propre</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">2023 — CSS</div>
+        <div class="tl-title">CSS Nesting — support universel des navigateurs modernes</div>
+        <div class="tl-desc">Firefox 117 (août 2023) finalise le support. Le nesting natif, fonctionnalité emblématique de SASS pendant 17 ans, est désormais supporté par tous les navigateurs modernes. Chrome 120 améliore la compatibilité en supprimant la contrainte du &amp; obligatoire.</div>
+        <div class="tl-features">
+          <span class="tag">sélecteurs imbriqués</span>
+          <span class="tag">media queries nestées</span>
+          <span class="tag">&amp; sélecteur</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">2023 — CSS</div>
+        <div class="tl-title">color-mix(), Container Queries, :has()</div>
+        <div class="tl-desc">Vague de nouvelles fonctionnalités puissantes. <code>color-mix()</code> permet la manipulation de couleurs comme avec les fonctions <code>mix()</code>, <code>darken()</code>, <code>lighten()</code> de SASS. Les Container Queries répondent aux layouts adaptatifs. <code>:has()</code> comble un vide de sélection contextuelle.</div>
+        <div class="tl-features">
+          <span class="tag">color-mix()</span>
+          <span class="tag">@container</span>
+          <span class="tag">:has()</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">2024 — CSS</div>
+        <div class="tl-title">@property — Baseline Newly Available</div>
+        <div class="tl-desc">Juillet 2024 : <code>@property</code> atteint le statut Baseline. Les variables CSS typées (avec syntaxe, héritage, valeur initiale) ouvrent des possibilités d'animation de gradients et de validation impossible en SASS.</div>
+        <div class="tl-features">
+          <span class="tag">@property</span>
+          <span class="tag">syntaxe typée</span>
+          <span class="tag">animation gradients</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ SECTION 2 -->
+  <section id="comparaison">
+    <h2><span class="section-num">02 —</span> Comparaison fonctionnelle</h2>
+    <div class="section-line"></div>
+
+    <div class="callout callout-info">
+      <span class="callout-icon">ℹ️</span>
+      <div>Chaque ligne présente une fonctionnalité SASS historique et son équivalent CSS natif moderne, avec exemple de code comparatif.</div>
+    </div>
+
+    <!-- Variables -->
+    <h3 style="margin: 32px 0 12px; font-size: 15px; font-weight: 600; color: var(--text-dim);">Variables</h3>
+    <div class="code-compare">
+      <div class="code-pane">
+        <div class="code-pane-header">
+          <span class="dot" style="background:var(--accent-sass)"></span>
+          <span style="color:var(--accent-sass)">SASS / SCSS</span>
+        </div>
+        <pre><span class="cm">// Variables statiques SASS</span>
+<span class="var">$primary-color</span>: <span class="str">#3b82f6</span>;
+<span class="var">$font-size-base</span>: <span class="num">16px</span>;
+<span class="var">$spacing</span>: <span class="num">8px</span>;
+
+<span class="fn">.button</span> {
+  background: <span class="var">$primary-color</span>;
+  font-size: <span class="var">$font-size-base</span>;
+  padding: <span class="var">$spacing</span> * <span class="num">2</span>;
+}</pre>
+      </div>
+      <div class="code-pane">
+        <div class="code-pane-header">
+          <span class="dot" style="background:var(--accent-css)"></span>
+          <span style="color:var(--accent-css)">CSS Natif</span>
+        </div>
+        <pre><span class="cm">/* Variables dynamiques CSS */</span>
+<span class="kw">:root</span> {
+  <span class="prop">--primary-color</span>: <span class="str">#3b82f6</span>;
+  <span class="prop">--font-size-base</span>: <span class="num">16px</span>;
+  <span class="prop">--spacing</span>: <span class="num">8px</span>;
+}
+
+<span class="fn">.button</span> {
+  background: <span class="fn">var</span>(<span class="prop">--primary-color</span>);
+  font-size: <span class="fn">var</span>(<span class="prop">--font-size-base</span>);
+  padding: <span class="fn">calc</span>(<span class="fn">var</span>(<span class="prop">--spacing</span>) * <span class="num">2</span>);
+}</pre>
+      </div>
+    </div>
+
+    <!-- Nesting -->
+    <h3 style="margin: 32px 0 12px; font-size: 15px; font-weight: 600; color: var(--text-dim);">Imbrication (Nesting)</h3>
+    <div class="code-compare">
+      <div class="code-pane">
+        <div class="code-pane-header">
+          <span class="dot" style="background:var(--accent-sass)"></span>
+          <span style="color:var(--accent-sass)">SASS / SCSS</span>
+        </div>
+        <pre><span class="fn">.card</span> {
+  padding: <span class="num">20px</span>;
+
+  <span class="fn">&amp;__title</span> {
+    font-size: <span class="num">1.2rem</span>;
+    color: <span class="var">$primary</span>;
+  }
+
+  <span class="fn">&amp;:hover</span> {
+    box-shadow: <span class="num">0 4px 20px</span> rgba(<span class="num">0,0,0,.1</span>);
+  }
+
+  <span class="kw">@media</span> (max-width: <span class="num">768px</span>) {
+    padding: <span class="num">12px</span>;
+  }
+}</pre>
+      </div>
+      <div class="code-pane">
+        <div class="code-pane-header">
+          <span class="dot" style="background:var(--accent-css)"></span>
+          <span style="color:var(--accent-css)">CSS Natif (Chrome 120+, FF 117+)</span>
+        </div>
+        <pre><span class="fn">.card</span> {
+  padding: <span class="num">20px</span>;
+
+  <span class="fn">.card__title</span> {
+    font-size: <span class="num">1.2rem</span>;
+    color: <span class="fn">var</span>(<span class="prop">--primary</span>);
+  }
+
+  <span class="fn">&amp;:hover</span> {
+    box-shadow: <span class="num">0 4px 20px</span> rgba(<span class="num">0,0,0,.1</span>);
+  }
+
+  <span class="kw">@media</span> (max-width: <span class="num">768px</span>) {
+    padding: <span class="num">12px</span>;
+  }
+}</pre>
+      </div>
+    </div>
+
+    <!-- Fonctions couleur -->
+    <h3 style="margin: 32px 0 12px; font-size: 15px; font-weight: 600; color: var(--text-dim);">Manipulation de couleurs</h3>
+    <div class="code-compare">
+      <div class="code-pane">
+        <div class="code-pane-header">
+          <span class="dot" style="background:var(--accent-sass)"></span>
+          <span style="color:var(--accent-sass)">SASS / SCSS</span>
+        </div>
+        <pre><span class="var">$base</span>: <span class="str">#3b82f6</span>;
+
+<span class="fn">.btn-dark</span> {
+  background: <span class="fn">darken</span>(<span class="var">$base</span>, <span class="num">15%</span>);
+}
+<span class="fn">.btn-light</span> {
+  background: <span class="fn">lighten</span>(<span class="var">$base</span>, <span class="num">15%</span>);
+}
+<span class="fn">.btn-transparent</span> {
+  background: <span class="fn">rgba</span>(<span class="var">$base</span>, <span class="num">0.5</span>);
+}
+<span class="fn">.btn-mixed</span> {
+  background: <span class="fn">mix</span>(<span class="var">$base</span>, white, <span class="num">60%</span>);
+}</pre>
+      </div>
+      <div class="code-pane">
+        <div class="code-pane-header">
+          <span class="dot" style="background:var(--accent-css)"></span>
+          <span style="color:var(--accent-css)">CSS Natif (color-mix)</span>
+        </div>
+        <pre><span class="kw">:root</span> { <span class="prop">--base</span>: <span class="str">#3b82f6</span>; }
+
+<span class="fn">.btn-dark</span> {
+  background: <span class="fn">color-mix</span>(
+    in srgb, <span class="fn">var</span>(<span class="prop">--base</span>) <span class="num">85%</span>, black);
+}
+<span class="fn">.btn-light</span> {
+  background: <span class="fn">color-mix</span>(
+    in srgb, <span class="fn">var</span>(<span class="prop">--base</span>) <span class="num">85%</span>, white);
+}
+<span class="fn">.btn-transparent</span> {
+  background: <span class="fn">color-mix</span>(
+    in srgb, <span class="fn">var</span>(<span class="prop">--base</span>), transparent <span class="num">50%</span>);
+}
+<span class="fn">.btn-mixed</span> {
+  background: <span class="fn">color-mix</span>(
+    in srgb, <span class="fn">var</span>(<span class="prop">--base</span>) <span class="num">60%</span>, white);
+}</pre>
+      </div>
+    </div>
+
+    <!-- Math -->
+    <h3 style="margin: 32px 0 12px; font-size: 15px; font-weight: 600; color: var(--text-dim);">Fonctions mathématiques</h3>
+    <div class="code-compare">
+      <div class="code-pane">
+        <div class="code-pane-header">
+          <span class="dot" style="background:var(--accent-sass)"></span>
+          <span style="color:var(--accent-sass)">SASS / SCSS</span>
+        </div>
+        <pre><span class="cm">// Math statique à la compilation</span>
+<span class="var">$min-size</span>: <span class="num">14px</span>;
+<span class="var">$max-size</span>: <span class="num">24px</span>;
+
+<span class="fn">h1</span> {
+  <span class="cm">// Impossible en SASS pur —</span>
+  <span class="cm">// nécessitait des media queries</span>
+  font-size: <span class="var">$min-size</span>;
+
+  <span class="kw">@media</span> (min-width: <span class="num">1200px</span>) {
+    font-size: <span class="var">$max-size</span>;
+  }
+}</pre>
+      </div>
+      <div class="code-pane">
+        <div class="code-pane-header">
+          <span class="dot" style="background:var(--accent-css)"></span>
+          <span style="color:var(--accent-css)">CSS Natif — clamp()</span>
+        </div>
+        <pre><span class="cm">/* Typo fluide sans media query */</span>
+<span class="fn">h1</span> {
+  font-size: <span class="fn">clamp</span>(
+    <span class="num">14px</span>,
+    <span class="num">2vw + 10px</span>,
+    <span class="num">24px</span>
+  );
+}
+
+<span class="fn">.container</span> {
+  width: <span class="fn">min</span>(<span class="num">100%</span>, <span class="num">1200px</span>);
+  padding: <span class="fn">max</span>(<span class="num">16px</span>, <span class="num">4vw</span>);
+}</pre>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ SECTION 3 -->
+  <section id="obsolescence">
+    <h2><span class="section-num">03 —</span> Récapitulatif — Fonctionnalités SASS devenues obsolètes</h2>
+    <div class="section-line"></div>
+
+    <div class="callout callout-warn">
+      <span class="callout-icon">⚠️</span>
+      <div>«&nbsp;Obsolète&nbsp;» signifie ici que la fonctionnalité CSS native couvre le cas d'usage principal. SASS garde ses avantages pour les projets complexes (boucles, génération de classes, logique conditionnelle avancée).</div>
+    </div>
+
+    <table class="feat-table" style="margin-top: 24px;">
+      <thead>
+        <tr>
+          <th>Fonctionnalité SASS</th>
+          <th>Équivalent CSS natif</th>
+          <th>Différences clés</th>
+          <th>Statut</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="feat-name">Variables <code>$var</code></div><div class="feat-sass">$primary: #3b82f6</div></td>
+          <td><div class="feat-css-equiv">Custom Properties<br><code>var(--primary)</code></div></td>
+          <td style="font-size:12px; color:var(--text-muted)">CSS : dynamiques, héritées, modifiables via JS. SASS : statiques, compilées, utilisables dans les sélecteurs.</td>
+          <td><span class="badge badge-baseline">✓ Baseline 2017</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Nesting</div><div class="feat-sass">.parent { .child {} }</div></td>
+          <td><div class="feat-css-equiv">CSS Nesting<br><code>.parent { .child {} }</code></div></td>
+          <td style="font-size:12px; color:var(--text-muted)">Syntaxe quasi identique. CSS requiert <code>&amp;</code> pour éléments commençant par un identifiant. Pas de BEM automatique <code>&amp;__element</code>.</td>
+          <td><span class="badge badge-baseline">✓ Baseline 2023</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">darken() / lighten()</div><div class="feat-sass">darken($color, 15%)</div></td>
+          <td><div class="feat-css-equiv"><code>color-mix(in srgb, var(--c) 85%, black)</code></div></td>
+          <td style="font-size:12px; color:var(--text-muted)">CSS : dynamique, plusieurs espaces couleur. SASS : compilé, syntaxe plus courte. <code>color-mix()</code> est plus précis perceptuellement (oklch).</td>
+          <td><span class="badge badge-baseline">✓ Baseline 2023</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">mix($a, $b, %)</div><div class="feat-sass">mix($blue, white, 60%)</div></td>
+          <td><div class="feat-css-equiv"><code>color-mix(in srgb, blue 60%, white)</code></div></td>
+          <td style="font-size:12px; color:var(--text-muted)">Fonctionnellement équivalent. CSS offre en plus oklch, lab, hsl comme espaces couleur.</td>
+          <td><span class="badge badge-baseline">✓ Baseline 2023</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Fonctions math <br>(via calculs SASS)</div><div class="feat-sass">$val * 2 + 8px</div></td>
+          <td><div class="feat-css-equiv"><code>calc(), min(), max(), clamp()</code></div></td>
+          <td style="font-size:12px; color:var(--text-muted)">CSS : dynamique, répond au viewport. SASS : statique à la compilation. <code>clamp()</code> impossible à reproduire fidèlement en SASS.</td>
+          <td><span class="badge badge-baseline">✓ Baseline 2020</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">@import (partials)</div><div class="feat-sass">@import 'variables'</div></td>
+          <td><div class="feat-css-equiv">Modules ES + bundlers<br>ou <code>@layer</code> + <code>@import</code></div></td>
+          <td style="font-size:12px; color:var(--text-muted)">SASS <code>@import</code> est déprécié même côté SASS au profit de <code>@use</code>/<code>@forward</code>. Le CSS natif gère la modularité via <code>@layer</code> et les bundlers.</td>
+          <td><span class="badge badge-widely">~ Partiellement</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Architecture cascade<br>(ITCSS, BEM layers)</div><div class="feat-sass">convention de fichiers</div></td>
+          <td><div class="feat-css-equiv"><code>@layer base, components, utilities</code></div></td>
+          <td style="font-size:12px; color:var(--text-muted)">CSS <code>@layer</code> remplace l'organisation manuelle de la spécificité. Plus déclaratif et prévisible.</td>
+          <td><span class="badge badge-baseline">✓ Baseline 2022</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Mixins simples<br>(vendor prefixes)</div><div class="feat-sass">@mixin flex-center</div></td>
+          <td><div class="feat-css-equiv">CSS natif + Autoprefixer ou<br>suppression des préfixes</div></td>
+          <td style="font-size:12px; color:var(--text-muted)">La majorité des propriétés nécessitant des préfixes en 2015 sont désormais supportées sans préfixe. Les mixins de préfixes sont devenus inutiles.</td>
+          <td><span class="badge badge-baseline">✓ Largement obsolète</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Mixins complexes<br>(logique, params)</div><div class="feat-sass">@mixin button($variant)</div></td>
+          <td><div class="feat-css-equiv">Pas d'équivalent direct<br>→ CSS <code>@layer</code> + variables</div></td>
+          <td style="font-size:12px; color:var(--text-muted)">SASS conserve un avantage réel pour la génération de variantes complexes. CSS n'a pas de mixin avec paramètres.</td>
+          <td><span class="badge badge-no">✗ Pas d'équivalent</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Boucles @for / @each</div><div class="feat-sass">@each $c in $colors {}</div></td>
+          <td><div class="feat-css-equiv">Pas d'équivalent<br>→ génération build-time</div></td>
+          <td style="font-size:12px; color:var(--text-muted)">CSS n'a pas de boucles. SASS reste indispensable pour générer des classes utilitaires, des palettes, des grilles personnalisées.</td>
+          <td><span class="badge badge-no">✗ Pas d'équivalent</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">@extend / %placeholder</div><div class="feat-sass">@extend %btn-base</div></td>
+          <td><div class="feat-css-equiv">Pas d'équivalent direct<br>→ classes multiples HTML</div></td>
+          <td style="font-size:12px; color:var(--text-muted)">L'approche utility-first (Tailwind) a rendu <code>@extend</code> moins pertinent. CSS natif n'a pas de mécanisme équivalent.</td>
+          <td><span class="badge badge-limited">~ Contournable</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Interpolation<br>dans sélecteurs</div><div class="feat-sass">.#{$theme}-button {}</div></td>
+          <td><div class="feat-css-equiv">Partiellement via<br>CSS <code>@layer</code> + variables</div></td>
+          <td style="font-size:12px; color:var(--text-muted)">Utile pour la génération de classes dynamiques. CSS ne peut pas interpoler de valeurs dans des sélecteurs.</td>
+          <td><span class="badge badge-no">✗ Pas d'équivalent</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ SECTION 4 -->
+  <section id="compat">
+    <h2><span class="section-num">04 —</span> Compatibilité navigateurs</h2>
+    <div class="section-line"></div>
+
+    <div class="callout callout-good">
+      <span class="callout-icon">✅</span>
+      <div>Données issues de <strong>caniuse.com</strong> (janvier–mars 2026). Le statut «&nbsp;Baseline&nbsp;» indique qu'une fonctionnalité est disponible dans tous les grands moteurs (Chromium, Firefox, WebKit). «&nbsp;Newly available&nbsp;» = &lt; 2 ans. «&nbsp;Widely available&nbsp;» = &gt; 2,5 ans.</div>
+    </div>
+
+    <div class="compat-grid" style="margin-top: 28px;">
+
+      <div class="compat-card">
+        <div class="compat-card-top">
+          <div>
+            <h3>CSS Custom Properties</h3>
+            <div class="compat-feature-tag">var(--ma-variable)</div>
+          </div>
+          <span class="badge badge-baseline">Baseline</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill green" style="width:96.18%"></div></div>
+        <div class="compat-pct">96.18% de couverture globale</div>
+        <div class="compat-info">Chrome 49+ · Firefox 31+ · Safari 10+ · Edge 16+</div>
+        <div class="compat-desc">Remplace les variables <code>$var</code> SASS. Dynamiques et héritées, manipulables via JavaScript. IE 11 ne supporte pas (0.5% part mondiale).</div>
+      </div>
+
+      <div class="compat-card">
+        <div class="compat-card-top">
+          <div>
+            <h3>CSS Nesting</h3>
+            <div class="compat-feature-tag">sélecteurs imbriqués natifs</div>
+          </div>
+          <span class="badge badge-baseline">Baseline 2023</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:90.71%"></div></div>
+        <div class="compat-pct">90.71% de couverture globale</div>
+        <div class="compat-info">Chrome 120+ · Firefox 117+ · Safari 17.2+ · Edge 120+</div>
+        <div class="compat-desc">Support complet depuis fin 2023 sur tous les navigateurs modernes. Suppression de la contrainte <code>&amp;</code> obligatoire dans Chrome 120. ~9% encore sans support (anciens Samsung Internet, Opera Mini).</div>
+      </div>
+
+      <div class="compat-card">
+        <div class="compat-card-top">
+          <div>
+            <h3>min(), max(), clamp()</h3>
+            <div class="compat-feature-tag">fonctions mathématiques CSS</div>
+          </div>
+          <span class="badge badge-baseline">Baseline 2020</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill green" style="width:95.47%"></div></div>
+        <div class="compat-pct">95.47% de couverture globale</div>
+        <div class="compat-info">Chrome 79+ · Firefox 75+ · Safari 13.1+ · Edge 79+</div>
+        <div class="compat-desc">Remplace les calculs SASS statiques. <code>clamp()</code> est particulièrement utile pour la typographie fluide sans media queries. IE 11 non supporté.</div>
+      </div>
+
+      <div class="compat-card">
+        <div class="compat-card-top">
+          <div>
+            <h3>CSS Cascade Layers</h3>
+            <div class="compat-feature-tag">@layer base, components</div>
+          </div>
+          <span class="badge badge-baseline">Baseline 2022</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill green" style="width:94.98%"></div></div>
+        <div class="compat-pct">94.98% de couverture globale</div>
+        <div class="compat-info">Chrome 99+ · Firefox 97+ · Safari 15.4+ · Edge 99+</div>
+        <div class="compat-desc">Remplace les architectures ITCSS/BEM pour gérer la spécificité. Permet d'isoler les styles tiers, les resets, les utilitaires. Très bon support en production.</div>
+      </div>
+
+      <div class="compat-card">
+        <div class="compat-card-top">
+          <div>
+            <h3>color-mix()</h3>
+            <div class="compat-feature-tag">manipulation de couleurs</div>
+          </div>
+          <span class="badge badge-baseline">Baseline 2023</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:92.37%"></div></div>
+        <div class="compat-pct">92.37% de couverture globale</div>
+        <div class="compat-info">Chrome 111+ · Firefox 113+ · Safari 16.2+ · Edge 111+</div>
+        <div class="compat-desc">Remplace <code>darken()</code>, <code>lighten()</code>, <code>mix()</code> de SASS. Supporte plusieurs espaces couleur (oklch, lab, hsl). Plus précis perceptuellement que les fonctions SASS.</div>
+      </div>
+
+      <div class="compat-card">
+        <div class="compat-card-top">
+          <div>
+            <h3>@property</h3>
+            <div class="compat-feature-tag">variables CSS typées (Houdini)</div>
+          </div>
+          <span class="badge badge-baseline">Baseline juil. 2024</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:88%"></div></div>
+        <div class="compat-pct">~88% de couverture globale</div>
+        <div class="compat-info">Chrome 85+ · Firefox 128+ · Safari 16.4+ · Edge 85+</div>
+        <div class="compat-desc">Va au-delà de SASS : permet des variables avec type (color, length…), héritage contrôlé, valeur initiale. Déverrouille l'animation de gradients CSS. Pas d'équivalent SASS.</div>
+      </div>
+
+      <div class="compat-card" style="border-color: rgba(234,179,8,0.2);">
+        <div class="compat-card-top">
+          <div>
+            <h3>CSS Container Queries</h3>
+            <div class="compat-feature-tag">@container (min-width: 400px)</div>
+          </div>
+          <span class="badge badge-baseline">Baseline 2023</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:91%"></div></div>
+        <div class="compat-pct">~91% de couverture globale</div>
+        <div class="compat-info">Chrome 105+ · Firefox 110+ · Safari 16+ · Edge 105+</div>
+        <div class="compat-desc">Fonctionnalité sans équivalent SASS. Les media queries SASS étaient des media queries viewport, non contextuelles. Les container queries ouvrent une nouvelle ère pour les composants.</div>
+      </div>
+
+      <div class="compat-card" style="border-color: rgba(239,68,68,0.2);">
+        <div class="compat-card-top">
+          <div>
+            <h3>Boucles / Logique SASS</h3>
+            <div class="compat-feature-tag">@for, @each, @while, @if</div>
+          </div>
+          <span class="badge badge-no">Pas d'équivalent CSS</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+        <div class="compat-pct">0% — fonctionnalité SASS uniquement</div>
+        <div class="compat-info">SASS uniquement (build-time)</div>
+        <div class="compat-desc">La génération dynamique de classes (<code>.col-1</code> à <code>.col-12</code>, palettes de couleurs, variantes de composants) reste un domaine exclusif de SASS, sans aucun équivalent CSS natif prévu.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ SECTION 5 -->
+  <section id="conclusion">
+    <h2><span class="section-num">05 —</span> Conclusion — Quand utiliser SASS en 2025 ?</h2>
+    <div class="section-line"></div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+
+      <div style="background:rgba(34,197,94,0.06); border:1px solid rgba(34,197,94,0.2); border-radius:14px; padding:24px;">
+        <div style="font-size:13px; font-weight:600; color:var(--accent-green); margin-bottom:14px; font-family:'DM Mono',monospace; letter-spacing:0.06em;">CSS NATIF SUFFIT SI…</div>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:8px;">
+          <li style="font-size:13px; color:var(--text-dim); display:flex; gap:8px;"><span style="color:var(--accent-green)">✓</span> Projet small/medium sans génération de classes</li>
+          <li style="font-size:13px; color:var(--text-dim); display:flex; gap:8px;"><span style="color:var(--accent-green)">✓</span> Variables de design system (thèmes, tokens)</li>
+          <li style="font-size:13px; color:var(--text-dim); display:flex; gap:8px;"><span style="color:var(--accent-green)">✓</span> Composants réutilisables avec CSS nesting</li>
+          <li style="font-size:13px; color:var(--text-dim); display:flex; gap:8px;"><span style="color:var(--accent-green)">✓</span> Manipulation de couleurs dynamiques (color-mix)</li>
+          <li style="font-size:13px; color:var(--text-dim); display:flex; gap:8px;"><span style="color:var(--accent-green)">✓</span> Typographie fluide (clamp)</li>
+          <li style="font-size:13px; color:var(--text-dim); display:flex; gap:8px;"><span style="color:var(--accent-green)">✓</span> Architecture CSS avec @layer</li>
+        </ul>
+      </div>
+
+      <div style="background:rgba(204,102,153,0.06); border:1px solid rgba(204,102,153,0.2); border-radius:14px; padding:24px;">
+        <div style="font-size:13px; font-weight:600; color:var(--accent-sass); margin-bottom:14px; font-family:'DM Mono',monospace; letter-spacing:0.06em;">SASS RESTE PERTINENT SI…</div>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:8px;">
+          <li style="font-size:13px; color:var(--text-dim); display:flex; gap:8px;"><span style="color:var(--accent-sass)">●</span> Génération de classes utilitaires (@each, @for)</li>
+          <li style="font-size:13px; color:var(--text-dim); display:flex; gap:8px;"><span style="color:var(--accent-sass)">●</span> Mixins avec logique métier paramétrable</li>
+          <li style="font-size:13px; color:var(--text-dim); display:flex; gap:8px;"><span style="color:var(--accent-sass)">●</span> Design systems large-scale (Bootstrap, Bulma…)</li>
+          <li style="font-size:13px; color:var(--text-dim); display:flex; gap:8px;"><span style="color:var(--accent-sass)">●</span> Interpolation dans les sélecteurs</li>
+          <li style="font-size:13px; color:var(--text-dim); display:flex; gap:8px;"><span style="color:var(--accent-sass)">●</span> Support IE 11 / navigateurs legacy (rare en 2025)</li>
+          <li style="font-size:13px; color:var(--text-dim); display:flex; gap:8px;"><span style="color:var(--accent-sass)">●</span> Équipes déjà outillées avec pipeline SASS existant</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="callout callout-info" style="margin-top:24px;">
+      <span class="callout-icon">💡</span>
+      <div><strong>Tendance 2024–2025 :</strong> les frameworks modernes (Vite, Next.js, Astro) intègrent nativement le CSS nesting et les custom properties. La nécessité de SASS recule, mais il reste le choix par défaut pour les équipes gérant des <em>design tokens</em> à grande échelle ou des frameworks CSS complets. PostCSS avec des plugins ciblés tend à remplacer SASS dans les nouveaux projets.</div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <p>Données de compatibilité : <a href="https://caniuse.com" target="_blank">caniuse.com</a> — Statistiques StatCounter (novembre–janvier 2025/2026) · Généré le 8 mars 2026</p>
+</footer>
+
+</body>
+</html>
